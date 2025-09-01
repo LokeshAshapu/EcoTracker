@@ -100,15 +100,15 @@ export function StatsPage() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto p-6">
-        <div className="animate-pulse space-y-8">
-          <div className="h-12 bg-slate-200 rounded-2xl"></div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="max-w-6xl mx-auto p-3 sm:p-4 md:p-6">
+        <div className="animate-pulse space-y-6 sm:space-y-8">
+          <div className="h-8 sm:h-10 md:h-12 bg-slate-200 rounded-xl sm:rounded-2xl"></div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
             {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-32 bg-slate-200 rounded-3xl"></div>
+              <div key={i} className="h-24 sm:h-28 md:h-32 bg-slate-200 rounded-2xl sm:rounded-3xl"></div>
             ))}
           </div>
-          <div className="h-96 bg-slate-200 rounded-3xl"></div>
+          <div className="h-64 sm:h-80 md:h-96 bg-slate-200 rounded-2xl sm:rounded-3xl"></div>
         </div>
       </div>
     );
@@ -118,79 +118,79 @@ export function StatsPage() {
   const maxPoints = Math.max(...monthlyStats.map(stat => stat.points), 1);
 
   return (
-    <div className="max-w-6xl mx-auto p-6 pt-8">
+    <div className="max-w-6xl mx-auto p-3 sm:p-4 md:p-6 pt-4 sm:pt-6 md:pt-8">
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center space-x-4 mb-4">
-          <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25">
-            <BarChart3 className="w-6 h-6 text-white" />
+      <div className="mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 mb-4">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25">
+            <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </div>
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-800">Analytics Dashboard</h1>
-            <p className="text-slate-600 text-lg">Track your environmental impact over time</p>
+          <div className="text-center sm:text-left">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800">Analytics Dashboard</h1>
+            <p className="text-slate-600 text-sm sm:text-base md:text-lg">Track your environmental impact over time</p>
           </div>
         </div>
       </div>
 
       {/* Overall Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-        <div className="group bg-gradient-to-br from-emerald-500 to-emerald-600 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-emerald-500/25">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Target className="w-6 h-6" />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
+        <div className="group bg-gradient-to-br from-emerald-500 to-emerald-600 p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-emerald-500/25">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/20 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
             </div>
-            <span className="text-emerald-100 text-sm font-medium">Total Actions</span>
+            <span className="text-emerald-100 text-xs sm:text-sm font-medium">Total Actions</span>
           </div>
-          <div className="text-3xl font-bold mb-1">{totalStats.total_actions}</div>
-          <div className="text-emerald-200 text-sm">eco-friendly activities</div>
+          <div className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">{totalStats.total_actions}</div>
+          <div className="text-emerald-200 text-xs sm:text-sm">eco-friendly activities</div>
         </div>
 
-        <div className="group bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-blue-500/25">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Zap className="w-6 h-6" />
+        <div className="group bg-gradient-to-br from-blue-500 to-blue-600 p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-blue-500/25">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/20 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
             </div>
-            <span className="text-blue-100 text-sm font-medium">Total Points</span>
+            <span className="text-blue-100 text-xs sm:text-sm font-medium">Total Points</span>
           </div>
-          <div className="text-3xl font-bold mb-1">{totalStats.total_points.toLocaleString()}</div>
-          <div className="text-blue-200 text-sm">sustainability score</div>
+          <div className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">{totalStats.total_points.toLocaleString()}</div>
+          <div className="text-blue-200 text-xs sm:text-sm">sustainability score</div>
         </div>
 
-        <div className="group bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-green-500/25">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Leaf className="w-6 h-6" />
+        <div className="group bg-gradient-to-br from-green-500 to-green-600 p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-green-500/25">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/20 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Leaf className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
             </div>
-            <span className="text-green-100 text-sm font-medium">CO₂ Saved</span>
+            <span className="text-green-100 text-xs sm:text-sm font-medium">CO₂ Saved</span>
           </div>
-          <div className="text-3xl font-bold mb-1">{totalStats.total_co2_saved.toFixed(1)}kg</div>
-          <div className="text-green-200 text-sm">carbon footprint reduced</div>
+          <div className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">{totalStats.total_co2_saved.toFixed(1)}kg</div>
+          <div className="text-green-200 text-xs sm:text-sm">carbon footprint reduced</div>
         </div>
 
-        <div className="group bg-gradient-to-br from-orange-500 to-orange-600 p-6 rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-orange-500/25">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Award className="w-6 h-6" />
+        <div className="group bg-gradient-to-br from-orange-500 to-orange-600 p-3 sm:p-4 md:p-6 rounded-2xl sm:rounded-3xl text-white hover:scale-105 transition-all duration-200 cursor-pointer shadow-lg shadow-orange-500/25">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/20 backdrop-blur-sm rounded-xl sm:rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Award className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
             </div>
-            <span className="text-orange-100 text-sm font-medium">Best Streak</span>
+            <span className="text-orange-100 text-xs sm:text-sm font-medium">Best Streak</span>
           </div>
-          <div className="text-3xl font-bold mb-1">{totalStats.best_streak}</div>
-          <div className="text-orange-200 text-sm">consecutive Logs</div>
+          <div className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">{totalStats.best_streak}</div>
+          <div className="text-orange-200 text-xs sm:text-sm">consecutive Logs</div>
         </div>
       </div>
 
       {/* Charts Section */}
-      <div className="grid md:grid-cols-2 gap-8 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
         {/* Monthly Actions Chart */}
-        <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-500/10 border border-slate-200/50 p-8">
-          <div className="flex items-center justify-between mb-8">
+        <div className="bg-white/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-xl shadow-slate-500/10 border border-slate-200/50 p-4 sm:p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0 mb-6 sm:mb-8">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
-                <Activity className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-800">Monthly Actions</h3>
-                <p className="text-slate-600 text-sm">Your activity over time</p>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-800">Monthly Actions</h3>
+                <p className="text-slate-600 text-xs sm:text-sm">Your activity over time</p>
               </div>
             </div>
           </div>
@@ -233,15 +233,15 @@ export function StatsPage() {
         </div>
 
         {/* Points Progress Chart */}
-        <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl shadow-slate-500/10 border border-slate-200/50 p-8">
-          <div className="flex items-center justify-between mb-8">
+        <div className="bg-white/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-xl shadow-slate-500/10 border border-slate-200/50 p-4 sm:p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-3 sm:space-y-0 mb-6 sm:mb-8">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25">
-                <TrendingUp className="w-5 h-5 text-white" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25">
+                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-800">Points Progress</h3>
-                <p className="text-slate-600 text-sm">Your scoring trends</p>
+                <h3 className="text-lg sm:text-xl font-bold text-slate-800">Points Progress</h3>
+                <p className="text-slate-600 text-xs sm:text-sm">Your scoring trends</p>
               </div>
             </div>
           </div>
@@ -275,53 +275,53 @@ export function StatsPage() {
       </div>
 
       {/* Environmental Impact Summary */}
-      <div className="bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-200/50">
-        <div className="flex items-center space-x-4 mb-6">
-          <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
-            <Sparkles className="w-6 h-6 text-white" />
+      <div className="bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 border border-emerald-200/50">
+        <div className="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 mb-6">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
+            <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
           </div>
-          <div>
-            <h3 className="text-2xl font-bold text-slate-800">Environmental Impact</h3>
-            <p className="text-slate-600">Your contribution to a sustainable future</p>
+          <div className="text-center sm:text-left">
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-800">Environmental Impact</h3>
+            <p className="text-slate-600 text-sm sm:text-base">Your contribution to a sustainable future</p>
           </div>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-emerald-200/50">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="bg-white/60 backdrop-blur-sm p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-emerald-200/50">
             <h4 className="font-bold text-slate-800 mb-3 flex items-center space-x-2">
-              <Leaf className="w-5 h-5 text-emerald-600" />
-              <span>CO₂ Reduction</span>
+              <Leaf className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" />
+              <span className="text-sm sm:text-base">CO₂ Reduction</span>
             </h4>
-            <p className="text-3xl font-bold text-emerald-600 mb-2">
+            <p className="text-xl sm:text-2xl md:text-3xl font-bold text-emerald-600 mb-2">
               {totalStats.total_co2_saved.toFixed(1)} kg
             </p>
-            <p className="text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-slate-600">
               Equivalent to driving {(totalStats.total_co2_saved * 4.4).toFixed(0)} fewer kilometers
             </p>
           </div>
           
-          <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-emerald-200/50">
+          <div className="bg-white/60 backdrop-blur-sm p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-emerald-200/50">
             <h4 className="font-bold text-slate-800 mb-3 flex items-center space-x-2">
-              <Target className="w-5 h-5 text-blue-600" />
-              <span>Sustainability Level</span>
+              <Target className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+              <span className="text-sm sm:text-base">Sustainability Level</span>
             </h4>
-            <p className="text-3xl font-bold text-blue-600 mb-2">
+            <p className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-2">
               {totalStats.total_actions > 50 ? 'Expert' : 
                totalStats.total_actions > 20 ? 'Advanced' : 
                totalStats.total_actions > 5 ? 'Intermediate' : 'Beginner'}
             </p>
-            <p className="text-sm text-slate-600">Based on your action consistency</p>
+            <p className="text-xs sm:text-sm text-slate-600">Based on your action consistency</p>
           </div>
           
-          <div className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-emerald-200/50">
+          <div className="bg-white/60 backdrop-blur-sm p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-emerald-200/50 sm:col-span-2 md:col-span-1">
             <h4 className="font-bold text-slate-800 mb-3 flex items-center space-x-2">
-              <Award className="w-5 h-5 text-purple-600" />
-              <span>Impact Score</span>
+              <Award className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
+              <span className="text-sm sm:text-base">Impact Score</span>
             </h4>
-            <p className="text-3xl font-bold text-purple-600 mb-2">
+            <p className="text-xl sm:text-2xl md:text-3xl font-bold text-purple-600 mb-2">
               {Math.round((totalStats.total_points / Math.max(totalStats.total_actions, 1)) * 10) / 10}
             </p>
-            <p className="text-sm text-slate-600">Average points per action</p>
+            <p className="text-xs sm:text-sm text-slate-600">Average points per action</p>
           </div>
         </div>
       </div>
