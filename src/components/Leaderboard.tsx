@@ -29,23 +29,40 @@ export function Leaderboard() {
       if (activeTab === 'co2') orderField = 'total_co2_saved';
       if (activeTab === 'streak') orderField = 'current_streak';
 
-      const { data } = await supabase
+      console.log('Fetching leaderboard data...');
+      
+      // Try to fetch all profiles for leaderboard (this might fail due to RLS)
+      const { data, error } = await supabase
         .from('profiles')
         .select('id, full_name, total_points, total_co2_saved, current_streak')
         .order(orderField, { ascending: false })
         .limit(50);
 
-      if (data) {
+      if (error) {
+        console.error('Supabase error fetching leaderboard:', error);
+        return;
+      }
+
+      console.log('Raw leaderboard data:', data);
+      console.log('Number of profiles found:', data?.length || 0);
+
+      if (data && data.length > 0) {
         const leaderboardData = data.map((entry, index) => ({
           ...entry,
           rank: index + 1
         }));
 
+        console.log('Processed leaderboard data:', leaderboardData);
         setLeaderboard(leaderboardData);
         
         // Find current user's rank
         const userEntry = leaderboardData.find(entry => entry.id === user?.id);
         setUserRank(userEntry || null);
+        console.log('Current user rank:', userEntry);
+      } else {
+        console.log('No leaderboard data found');
+        setLeaderboard([]);
+        setUserRank(null);
       }
     } catch (error) {
       console.error('Error fetching leaderboard:', error);
